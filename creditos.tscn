@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://d3v85oqc1eubp"]
+
+[ext_resource type="Texture2D" uid="uid://fugcvbkips3v" path="res://spriteperdiste/FONDOCREDITOS.png" id="1_cysqe"]
+[ext_resource type="Texture2D" uid="uid://d3xxkpq4uj1ep" path="res://spriteperdiste/ARTANDCODEBY.png" id="2_3rbuu"]
+[ext_resource type="Texture2D" uid="uid://d1upsnuklnsb1" path="res://spriteperdiste/daonedud.png" id="3_fb38b"]
+[ext_resource type="Texture2D" uid="uid://d2jhhg72okbjs" path="res://spriteperdiste/BACKBUTTON.png" id="4_uc6c3"]
+[ext_resource type="Shader" uid="uid://cm4uicbe6bijs" path="res://shader/vhs.gdshader" id="5_5h62i"]
+[ext_resource type="Script" uid="uid://dx48wgvkt0xj1" path="res://flotar.gd" id="6_flota"]
+[ext_resource type="Script" uid="uid://cge1oraf3fdn0" path="res://boton_menu.gd" id="7_boton"]
+[ext_resource type="Texture2D" uid="uid://bx8r54i2xoggp" path="res://spriteperdiste/Made for The MFG Gambler's Jam.png" id="8_jam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u64um"]
+shader = ExtResource("5_5h62i")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.4590000218025
+shader_parameter/scanlines_width = 0.5
+shader_parameter/grille_opacity = 0.1130000053675
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = true
+shader_parameter/roll = true
+shader_parameter/roll_speed = 1.0
+shader_parameter/roll_size = 2.50000011875
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.00700004783250007
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 1.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 1.0
+shader_parameter/vignette_opacity = 0.6050000287375
+
+[node name="Creditos" type="Node2D" unique_id=2133638926]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=537947783]
+position = Vector2(573, 344)
+texture = ExtResource("1_cysqe")
+
+[node name="artandcode" type="Sprite2D" parent="." unique_id=1953475835]
+position = Vector2(568, 261)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_3rbuu")
+script = ExtResource("6_flota")
+
+[node name="dadonedud" type="Sprite2D" parent="." unique_id=9880239]
+position = Vector2(555, 347)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_fb38b")
+script = ExtResource("6_flota")
+desfase = 1.8
+
+[node name="madefor" type="Sprite2D" parent="." unique_id=323540250]
+position = Vector2(555, 432)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_jam")
+script = ExtResource("6_flota")
+desfase = 3.4
+
+[node name="BackButton" type="TextureButton" parent="." unique_id=1641696714 groups=["botones_menu"]]
+offset_left = -75.0
+offset_top = -20.0
+offset_right = 364.0
+offset_bottom = 170.0
+scale = Vector2(0.55, 0.55)
+pivot_offset = Vector2(220, 95)
+texture_normal = ExtResource("4_uc6c3")
+script = ExtResource("7_boton")
+destino = "res://menu.tscn"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=924905883]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=848996747]
+material = SubResource("ShaderMaterial_u64um")
+offset_right = 1167.0
+offset_bottom = 652.0
+mouse_filter = 2

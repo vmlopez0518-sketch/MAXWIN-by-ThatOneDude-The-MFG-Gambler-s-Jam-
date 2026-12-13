@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b4sd8a1ic1ctf"]
+
+[ext_resource type="Texture2D" uid="uid://clvq66afli026" path="res://spriteperdiste/Spraishit.png" id="1_jwnfd"]
+[ext_resource type="Texture2D" uid="uid://34ng03258x2f" path="res://spriteperdiste/FNDO ESCENA LOSTWIN.png" id="2_d53tk"]
+[ext_resource type="Shader" uid="uid://cm4uicbe6bijs" path="res://shader/vhs.gdshader" id="3_d53tk"]
+[ext_resource type="AudioStream" uid="uid://dirwb163eul4h" path="res://sfx/u lost bro.wav" id="4_6iysm"]
+[ext_resource type="Script" uid="uid://d3s5cp6qri3wu" path="res://charla.gd" id="5_charla"]
+[ext_resource type="Texture2D" uid="uid://diuwh1y633vfp" path="res://spriteperdiste/YOULOSE.png" id="6_2yfhs"]
+
+[ext_resource type="Texture2D" uid="uid://d2jhhg72okbjs" path="res://spriteperdiste/BACKBUTTON.png" id="8_back"]
+[ext_resource type="Script" uid="uid://cge1oraf3fdn0" path="res://boton_menu.gd" id="9_boton"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6iysm"]
+shader = ExtResource("3_d53tk")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.4590000218025
+shader_parameter/scanlines_width = 0.5
+shader_parameter/grille_opacity = 0.1130000053675
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = true
+shader_parameter/roll = true
+shader_parameter/roll_speed = 1.0
+shader_parameter/roll_size = 2.50000011875
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.00700004783250007
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 1.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 1.0
+shader_parameter/vignette_opacity = 0.6050000287375
+
+[node name="PERDISTE" type="Node2D" unique_id=278940705]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=443900496]
+z_index = 100
+position = Vector2(591.00006, 487)
+scale = Vector2(0.29891306, 0.3375)
+texture = ExtResource("1_jwnfd")
+hframes = 4
+vframes = 2
+script = ExtResource("5_charla")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1288440899]
+position = Vector2(583.5, 326.00003)
+scale = Vector2(0.36779073, 0.3656758)
+texture = ExtResource("2_d53tk")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="Sprite2D2" unique_id=1875333245]
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D2/CanvasLayer2" unique_id=1730619397]
+material = SubResource("ShaderMaterial_6iysm")
+offset_right = 1167.0
+offset_bottom = 652.0
+mouse_filter = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1334713415]
+stream = ExtResource("4_6iysm")
+volume_db = 7.18
+autoplay = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=695929573]
+position = Vector2(578, 209)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_2yfhs")
+
+[node name="BackButton" type="TextureButton" parent="." groups=["botones_menu"]]
+visible = false
+offset_left = -75.0
+offset_top = -20.0
+offset_right = 364.0
+offset_bottom = 170.0
+scale = Vector2(0.55, 0.55)
+pivot_offset = Vector2(220, 95)
+texture_normal = ExtResource("8_back")
+script = ExtResource("9_boton")
+destino = "res://menu.tscn"

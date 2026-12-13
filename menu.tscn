@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cwy83on6odjud"]
+
+[ext_resource type="Texture2D" uid="uid://dm4kc7hdn5bk3" path="res://spriteperdiste/MENU.png" id="1_fondo"]
+[ext_resource type="Texture2D" uid="uid://be70iq5k2bjg7" path="res://spriteperdiste/STARTBUTTON.png" id="2_start"]
+[ext_resource type="Texture2D" uid="uid://cbwxkxtsn2wcu" path="res://spriteperdiste/CREDITBUTTON.png" id="3_cred"]
+[ext_resource type="Script" uid="uid://cge1oraf3fdn0" path="res://boton_menu.gd" id="4_boton"]
+[ext_resource type="Shader" uid="uid://cm4uicbe6bijs" path="res://shader/vhs.gdshader" id="5_ytr4m"]
+
+[ext_resource type="AudioStream" uid="uid://cke7xauq82bks" path="res://sfx/freesound_community-street-de-wind-19s-27799.mp3" id="6_fondo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l48gv"]
+shader = ExtResource("5_ytr4m")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.4590000218025
+shader_parameter/scanlines_width = 0.5
+shader_parameter/grille_opacity = 0.1130000053675
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = true
+shader_parameter/roll = true
+shader_parameter/roll_speed = 1.0
+shader_parameter/roll_size = 2.50000011875
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.00700004783250007
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 1.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 1.0
+shader_parameter/vignette_opacity = 0.6050000287375
+
+[node name="MENU" type="Node2D" unique_id=200869274]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1147298819]
+position = Vector2(576, 324)
+texture = ExtResource("1_fondo")
+
+[node name="Start" type="TextureButton" parent="." unique_id=1768710638 groups=["botones_menu"]]
+offset_left = 597.72
+offset_top = 336.2
+offset_right = 1312.0426
+offset_bottom = 560.39355
+scale = Vector2(0.75, 0.75)
+pivot_offset = Vector2(356, 110)
+texture_normal = ExtResource("2_start")
+script = ExtResource("4_boton")
+destino = "res://node_2d.tscn"
+
+[node name="Creditos" type="TextureButton" parent="." unique_id=1613617846 groups=["botones_menu"]]
+offset_left = 594.0
+offset_top = 470.0
+offset_right = 1274.0
+offset_bottom = 649.0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(358.5, 95)
+texture_normal = ExtResource("3_cred")
+script = ExtResource("4_boton")
+destino = "res://creditos.tscn"
+desfase = 1.6
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=687209015]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=1568913850]
+material = SubResource("ShaderMaterial_l48gv")
+offset_right = 1167.0
+offset_bottom = 652.0
+mouse_filter = 2
+
+[node name="MusicaFondo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_fondo")
+autoplay = true
