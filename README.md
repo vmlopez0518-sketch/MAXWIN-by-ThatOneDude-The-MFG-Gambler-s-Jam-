@@ -4,7 +4,7 @@ Game made by ThatOneDude for The MFG Gambler's Jam
 MAXWIN
 Made for The MFG Gambler's Jam.
 
-A handheld maze, a guy on a TV who wants your money, and 45 seconds to reach the flag.
+A handheld maze, a guy (DAGUY) on a TV who wants your money, and 45 seconds to reach the end.
 
 Menu
 <img width="1137" height="636" alt="image" src="https://github.com/user-attachments/assets/f6bab017-64a4-48f5-852a-c2cb66676d66" />
